@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Notes & Study Materials</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">📚</span> Online Notes & Study
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#subjects" class="nav-link">Subjects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#notes" class="nav-link">Notes</a>
+                </li>
+                <li class="nav-item">
+                    <button id="themeToggle" class="theme-btn">🌙 Dark Mode</button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="home-section">
+        <div class="home-content">
+            <h1>Welcome to Online Notes & Study Materials</h1>
+            <p class="subtitle">Your comprehensive learning platform for HTML, CSS, Python, and SQL</p>
+            <p class="description">
+                Access well-organized study materials, important concepts, examples, and practice resources 
+                all in one place. Perfect for students and beginners learning web development and programming.
+            </p>
+            <button class="cta-btn" onclick="document.getElementById('subjects').scrollIntoView({ behavior: 'smooth' })">
+                Start Learning
+            </button>
+        </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+        <div class="search-container">
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-bar" 
+                placeholder="🔍 Search subjects and notes by keyword..."
+            >
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section id="subjects" class="subjects-section">
+        <h2>Our Subjects</h2>
+        <p class="section-subtitle">Choose a subject to explore detailed study materials</p>
+        
+        <div class="subjects-grid">
+            <!-- HTML Subject Card -->
+            <div class="subject-card" data-subject="html" onclick="openSubject('html')">
+                <div class="card-icon">🔗</div>
+                <h3>HTML</h3>
+                <p>Learn web structure and markup</p>
+                <button class="card-btn">Explore Notes →</button>
+            </div>
+
+            <!-- CSS Subject Card -->
+            <div class="subject-card" data-subject="css" onclick="openSubject('css')">
+                <div class="card-icon">🎨</div>
+                <h3>CSS</h3>
+                <p>Master styling and layouts</p>
+                <button class="card-btn">Explore Notes →</button>
+            </div>
+
+            <!-- Python Subject Card -->
+            <div class="subject-card" data-subject="python" onclick="openSubject('python')">
+                <div class="card-icon">🐍</div>
+                <h3>Python</h3>
+                <p>Programming basics and advanced</p>
+                <button class="card-btn">Explore Notes →</button>
+            </div>
+
+            <!-- SQL Subject Card -->
+            <div class="subject-card" data-subject="sql" onclick="openSubject('sql')">
+                <div class="card-icon">🗄️</div>
+                <h3>SQL</h3>
+                <p>Database management and queries</p>
+                <button class="card-btn">Explore Notes →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notes Section -->
+    <section id="notes" class="notes-section" style="display: none;">
+        <div class="notes-container">
+            <!-- Back Button -->
+            <button class="back-btn" onclick="closeSubject()">← Back to Subjects</button>
+            
+            <div id="notesContent" class="notes-content">
+                <!-- Notes will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTop()">
+        ↑ Top
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Online Notes & Study Materials. Created for educational purposes.</p>
+        <p>Perfect for college mini projects and self-learning.</p>
+    </footer>
+
+    <!-- Link JavaScript Files -->
+    <script src="script.js"></script>
+</body>
+</html>
